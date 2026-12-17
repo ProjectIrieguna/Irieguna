@@ -1,0 +1,390 @@
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-alt: #f3f4f6;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --border: #e4e4e7;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --cta-bg: #18181b;
+  --cta-text: #ffffff;
+  --tag-tech: #dbeafe;
+  --tag-tech-text: #1d4ed8;
+  --tag-psych: #fef3c7;
+  --tag-psych-text: #b45309;
+  --tag-casual: #dcfce7;
+  --tag-casual-text: #15803d;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-alt: #1f242d;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border: #27272a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --cta-bg: #f4f4f5;
+  --cta-text: #0f1115;
+  --tag-tech: #1e3a5f;
+  --tag-tech-text: #93c5fd;
+  --tag-psych: #451a03;
+  --tag-psych-text: #fcd34d;
+  --tag-casual: #14532d;
+  --tag-casual-text: #86efac;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.nav-links a {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.cta-btn {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border: none;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.cta-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+
+/* Intro */
+.hero {
+  padding: 3.5rem 0 2rem;
+  max-width: 720px;
+}
+
+.hero h1 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+}
+
+/* Topics Bar */
+.topics-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.25rem;
+}
+
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill.active, .pill:hover {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border-color: var(--cta-bg);
+}
+
+.post-count {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Latest Musings Grid */
+.section-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+}
+
+.post-card {
+  grid-column: span 3;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.post-card.featured {
+  grid-column: span 6;
+  background: var(--accent-soft);
+  padding: 2.2rem;
+}
+
+.post-card.compact {
+  grid-column: span 2;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.badge[data-cat="Workplace Tech"] { background: var(--tag-tech); color: var(--tag-tech-text); }
+.badge[data-cat="Work Psychology"] { background: var(--tag-psych); color: var(--tag-psych-text); }
+.badge[data-cat="Casual Notes"] { background: var(--tag-casual); color: var(--tag-casual-text); }
+
+.post-card h3 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.post-card.featured h3 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.post-card p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.post-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+/* About & Footer */
+.about-section {
+  margin-top: 4.5rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--border);
+  max-width: 720px;
+}
+
+.about-section p {
+  color: var(--text-muted);
+  margin-top: 0.85rem;
+  font-size: 1.02rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  margin-top: 2rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Single Article Page */
+.article-wrap {
+  max-width: 720px;
+  margin: 3rem auto 4rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.article-wrap h1 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.2;
+  margin: 0.5rem 0 1rem;
+}
+
+.article-content {
+  margin-top: 2rem;
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+
+.article-content p { margin-bottom: 1.25rem; }
+.article-content h2 {
+  font-family: 'Lora', Georgia, serif;
+  margin: 2rem 0 0.75rem;
+  font-size: 1.45rem;
+}
+
+/* Write Me Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  max-width: 440px;
+  width: 100%;
+  padding: 1.75rem;
+}
+
+.modal-box h3 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-box p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+
+.email-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.email-row input {
+  flex: 1;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .post-card, .post-card.featured, .post-card.compact { grid-column: span 6; }
+}

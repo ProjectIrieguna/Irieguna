@@ -1,0 +1,22 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={`${frontmatter.title} — Jerry Irieguna`}>
+  <article class="article-wrap">
+    <a href="/" class="back-link">← Back to Latest Musings</a>
+    <div>
+      <span class="badge" data-cat={frontmatter.category}>{frontmatter.category}</span>
+    </div>
+    <h1>{frontmatter.title}</h1>
+    <div class="post-meta" style="border-top: none; padding-top: 0;">
+      <span>{frontmatter.date}</span>
+      <span>{frontmatter.readTime}</span>
+    </div>
+    <div class="article-content">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

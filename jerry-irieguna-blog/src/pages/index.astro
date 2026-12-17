@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const postFiles = Object.values(
+  import.meta.glob('./posts/*.md', { eager: true })
+) as any[];
+
+const posts = postFiles.sort(
+  (a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+);
+
+const categories = ['All', 'Workplace Tech', 'Work Psychology', 'Casual Notes'];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>HR, workplace tech, and why we all pretend to enjoy icebreakers.</h1>
+    <p>
+      I’m Jerry Irieguna—an HR professional writing candid notes on the messy intersection
+      of human psychology, workplace software, and everyday work life.
+    </p>
+  </section>
+
+  <section id="topics" class="topics-bar">
+    <div class="topic-pills">
+      {categories.map((cat, idx) => (
+        <button class={`pill ${idx === 0 ? 'active' : ''}`} data-filter={cat}>
+          {cat}
+        </button>
+      ))}
+    </div>
+    <span id="postCount" class="post-count">Showing {posts.length} musings</span>
+  </section>
+
+  <section id="musings">
+    <h2 class="section-title">Latest Musings</h2>
+    <div class="posts-grid" id="postsGrid">
+      {posts.map((post, index) => {
+        const cardClass =
+          index === 0 ? 'post-card featured' : index >= 3 ? 'post-card compact' : 'post-card';
+        return (
+          <a href={post.url} class={cardClass} data-category={post.frontmatter.category}>
+            <div>
+              <span class="badge" data-cat={post.frontmatter.category}>
+                {post.frontmatter.category}
+              </span>
+              <h3>{post.frontmatter.title}</h3>
+              <p>{post.frontmatter.excerpt}</p>
+            </div>
+            <div class="post-meta">
+              <span>{post.frontmatter.date}</span>
+              <span>{post.frontmatter.readTime}</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <h2 class="section-title">About Jerry</h2>
+    <p>
+      I’m an HR professional exploring the intersection between psychology and technology
+      in the modern workplace. Most HR writing either sounds like a legal disclaimer or a
+      software sales pitch—this corner of the internet is my attempt to keep it human,
+      practical, and occasionally funny.
+    </p>
+    <p>
+      Whether I’m unpacking why employees ignore a shiny new tool or sharing a random
+      observation from a Tuesday afternoon, everything here is written to spark better
+      conversations about how we work.
+    </p>
+  </section>
+
+  <script>
+    const pills = document.querySelectorAll('.pill[data-filter]');
+    const cards = document.querySelectorAll('#postsGrid .post-card');
+    const countLabel = document.getElementById('postCount');
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        const selected = pill.getAttribute('data-filter');
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const el = card as HTMLElement;
+          const match = selected === 'All' || el.getAttribute('data-category') === selected;
+          el.style.display = match ? 'flex' : 'none';
+          if (match) visible++;
+        });
+
+        if (countLabel) {
+          countLabel.textContent = `Showing ${visible} ${visible === 1 ? 'musing' : 'musings'}`;
+        }
+      });
+    });
+  </script>
+</BaseLayout>
