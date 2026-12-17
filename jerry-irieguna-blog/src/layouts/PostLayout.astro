@@ -4,7 +4,12 @@ import BaseLayout from './BaseLayout.astro';
 const { frontmatter } = Astro.props;
 ---
 
-<BaseLayout title={`${frontmatter.title} — Jerry Irieguna`}>
+<BaseLayout
+  title={`${frontmatter.title} — Jerry Irieguna`}
+  description={frontmatter.excerpt}
+>
+  <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+
   <article class="article-wrap">
     <a href="/" class="back-link">← Back to Latest Musings</a>
     <div>
@@ -18,5 +23,66 @@ const { frontmatter } = Astro.props;
     <div class="article-content">
       <slot />
     </div>
+
+    <aside class="reply-callout">
+      <div>
+        <h3>Have a take on this?</h3>
+        <p>
+          Disagree with a point, or dealing with a workplace tech dilemma of your own?
+          Send me a note—it might spark the next article.
+        </p>
+      </div>
+      <button type="button" class="cta-btn" data-open-modal>Write Me →</button>
+    </aside>
   </article>
+
+  <script>
+    const progressBar = document.getElementById('readProgress');
+    window.addEventListener('scroll', () => {
+      if (!progressBar) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    });
+  </script>
+
+  <style>
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    .reply-callout {
+      margin-top: 3.5rem;
+      padding: 1.75rem;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .reply-callout h3 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .reply-callout p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 460px;
+      margin: 0;
+    }
+  </style>
 </BaseLayout>

@@ -3,9 +3,13 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = 'Jerry Irieguna — Workplace Tech, Psychology & HR Musings' } = Astro.props;
+const {
+  title = 'Jerry Irieguna — Workplace Tech, Psychology & HR Musings',
+  description = 'Candid notes on the intersection of workplace technology, human psychology, and modern HR by Jerry Irieguna.',
+} = Astro.props;
 const contactEmail = 'iriegunajerry@gmail.com';
 ---
 
@@ -15,6 +19,11 @@ const contactEmail = 'iriegunajerry@gmail.com';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,7 +32,9 @@ const contactEmail = 'iriegunajerry@gmail.com';
     />
     <script is:inline>
       const saved = localStorage.getItem('theme');
-      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
     </script>
   </head>
   <body>
@@ -32,7 +43,7 @@ const contactEmail = 'iriegunajerry@gmail.com';
         <a href="/" class="brand">Jerry Irieguna</a>
         <nav class="nav-links">
           <a href="/#topics">Topics</a>
-          <a href="/#musings">Musings</a>
+          <a href="/#musings">Articles</a>
           <a href="/#about">About</a>
         </nav>
         <div class="header-actions">
@@ -76,12 +87,14 @@ const contactEmail = 'iriegunajerry@gmail.com';
       });
 
       const modal = document.getElementById('contactModal');
-      const openBtn = document.getElementById('openModal');
+      const openBtns = document.querySelectorAll('#openModal, [data-open-modal]');
       const closeBtn = document.getElementById('closeModal');
       const copyBtn = document.getElementById('copyEmail');
       const emailField = document.getElementById('emailField') as HTMLInputElement;
 
-      openBtn?.addEventListener('click', () => modal?.classList.add('open'));
+      openBtns.forEach((btn) => {
+        btn.addEventListener('click', () => modal?.classList.add('open'));
+      });
       closeBtn?.addEventListener('click', () => modal?.classList.remove('open'));
       modal?.addEventListener('click', (e) => {
         if (e.target === modal) modal.classList.remove('open');
