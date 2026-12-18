@@ -14,6 +14,7 @@ const categories = ['All', 'Workplace Tech', 'Work Psychology', 'Casual Notes'];
 
 <BaseLayout>
   <section class="hero">
+    <span class="hero-eyebrow">HR · Workplace Tech · Psychology</span>
     <h1>HR, workplace tech, and why we all pretend to enjoy icebreakers.</h1>
     <p>
       I’m Jerry Irieguna—an HR professional writing candid notes on the messy intersection
@@ -29,7 +30,9 @@ const categories = ['All', 'Workplace Tech', 'Work Psychology', 'Casual Notes'];
         </button>
       ))}
     </div>
-    <span id="postCount" class="post-count">Showing {posts.length} musings</span>
+    <span id="postCount" class="post-count">
+      Showing {posts.length} {posts.length === 1 ? 'article' : 'articles'}
+    </span>
   </section>
 
   <section id="musings">
@@ -48,12 +51,17 @@ const categories = ['All', 'Workplace Tech', 'Work Psychology', 'Casual Notes'];
               <p>{post.frontmatter.excerpt}</p>
             </div>
             <div class="post-meta">
-              <span>{post.frontmatter.date}</span>
-              <span>{post.frontmatter.readTime}</span>
+              <span>{post.frontmatter.date} · {post.frontmatter.readTime}</span>
+              <span class="read-cue">Read →</span>
             </div>
           </a>
         );
       })}
+    </div>
+
+    <div id="emptyState" class="empty-state" style={posts.length === 0 ? '' : 'display: none;'}>
+      <p>Fresh musings incoming—no articles in this topic just yet.</p>
+      <button type="button" class="pill" data-open-modal>Suggest a topic →</button>
     </div>
   </section>
 
@@ -76,6 +84,7 @@ const categories = ['All', 'Workplace Tech', 'Work Psychology', 'Casual Notes'];
     const pills = document.querySelectorAll('.pill[data-filter]');
     const cards = document.querySelectorAll('#postsGrid .post-card');
     const countLabel = document.getElementById('postCount');
+    const emptyState = document.getElementById('emptyState');
 
     pills.forEach((pill) => {
       pill.addEventListener('click', () => {
@@ -93,7 +102,10 @@ const categories = ['All', 'Workplace Tech', 'Work Psychology', 'Casual Notes'];
         });
 
         if (countLabel) {
-          countLabel.textContent = `Showing ${visible} ${visible === 1 ? 'musing' : 'musings'}`;
+          countLabel.textContent = `Showing ${visible} ${visible === 1 ? 'article' : 'articles'}`;
+        }
+        if (emptyState) {
+          emptyState.style.display = visible === 0 ? 'block' : 'none';
         }
       });
     });
